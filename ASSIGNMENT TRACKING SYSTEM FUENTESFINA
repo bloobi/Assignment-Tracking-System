@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment Tracking System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+            text-align: center;A
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        h1 {
+            background: #007bff;
+            color: white;
+            padding: 20px;
+        }
+
+        .system-date {
+            background: #28a745;
+            color: white;
+            padding: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            background: #f1f1f1;
+            font-weight: bold;
+        }
+
+        .controls {
+            padding: 15px;
+            background: #f8f9fa;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 20px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #28a745;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .pending {
+            background: #ffeaa7;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .done {
+            background: #c3e6cb;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .overdue {
+            background: #ff7675;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .add-form {
+            padding: 15px;
+            background: #f8f9fa;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📚 Assignment Tracking System</h1>
+
+    <div class="system-date">
+        📅 Today:
+    </div>
+
+    <!-- STATIC STATS -->
+    <div class="stats">
+        <div>Total: 3</div>
+        <div>Done: 1</div>
+        <div>Pending: 1</div>
+        <div>Overdue: 1</div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="controls">
+        <button>Add Assignment</button>
+        <button>Check Overdue</button>
+        <button>Reset All</button>
+    </div>
+
+    <!-- FORM -->
+    <div class="add-form">
+        <input type="text" placeholder="Subject">
+        <input type="text" placeholder="Task">
+        <input type="date">
+        <button>Add</button>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Task</th>
+                <th>Due Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Math</td>
+                <td>Algebra Homework</td>
+                <td>2026-04-10</td>
+                <td><span class="pending">Pending</span></td>
+            </tr>
+            <tr>
+                <td>English</td>
+                <td>Essay</td>
+                <td>2026-04-12</td>
+                <td><span class="done">Done</span></td>
+            </tr>
+            <tr>
+                <td>Science</td>
+                <td>Biology Project</td>
+                <td>2026-04-01</td>
+                <td><span class="overdue">Overdue ⚠️</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+<script>
+    const today = new Date();
+    const formattedDate = today.toDateString();
+    document.querySelector(".system-date").innerHTML =
+        "📅 Today: " + formattedDate;
+</script>
+
+</body>
+</html>
